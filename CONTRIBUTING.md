@@ -7,14 +7,12 @@ A few ground rules keep the project honest and moving.
 
 1. **Work in phases, incrementally.** Build a bit, compile it, test it,
    then move on. See `PROGRESS.md` for the phase status.
-2. **Never claim unfinished features work.** No TODO placeholders, no
-   fake interfaces, no "will be implemented later" comments presented as
    functionality. If something doesn't exist, say so in `PROGRESS.md`.
-3. **Don't put everything in one class.** Small, single-responsibility
+2. **Don't put everything in one class.** Small, single-responsibility
    classes; follow the module boundaries below.
-4. **Don't ignore compiler errors.** A green `./gradlew build` and
+3. **Don't ignore compiler errors.** A green `./gradlew build` and
    `./gradlew test` are required before any change is "done".
-5. **Don't break working functionality.** If you must change a working
+4. **Don't break working functionality.** If you must change a working
    behavior, update the tests that cover it in the same change.
 
 ## Module layout
