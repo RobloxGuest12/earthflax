@@ -1,0 +1,49 @@
+// earthflax - independent retro sandbox gaming platform
+// Root build: shared configuration for all modules.
+
+allprojects {
+	repositories {
+		mavenCentral()
+	}
+}
+
+subprojects {
+	apply plugin: 'java-library'
+
+	group = 'com.earthflax'
+	version = '0.1.0'
+
+	java {
+		// Compile against the Java 21 API so the build stays runnable on any
+		// JDK >= 21, while still building on a newer JDK such as Temurin 25.
+		sourceCompatibility = '21'
+		targetCompatibility = '21'
+		withSourcesJar()
+	}
+
+	tasks.withType(JavaCompile).configureEach {
+		options.release = 21
+		options.encoding = 'UTF-8'
+	}
+
+	dependencies {
+		testImplementation platform('org.junit:junit-bom:6.1.3')
+		testImplementation 'org.junit.jupiter:junit-jupiter'
+		testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	}
+
+	tasks.named('test') {
+		useJUnitPlatform()
+		testLogging {
+			events 'failed', 'skipped'
+			exceptionFormat 'full'
+		}
+	}
+}
+
+// Convenience task: build an installable distribution in cli/build/install/earthflax
+tasks.register('dist') {
+	group = 'distribution'
+	description = 'Builds the installable earthflax CLI distribution (includes engine, game, studio and server).'
+	dependsOn(':cli:installDist')
+}

@@ -1,0 +1,10 @@
+#version 330 core
+
+out vec2 vNdc;
+
+void main() {
+	// Single oversized triangle covering the whole screen.
+	vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
+	vNdc = p;
+	gl_Position = vec4(p, 1.0, 1.0);
+}

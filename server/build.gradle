@@ -1,0 +1,7 @@
+description = 'earthflax dedicated server, server hoster and administration'
+
+dependencies {
+	implementation project(':common')
+	implementation project(':networking')
+	testImplementation project(':networking')
+}

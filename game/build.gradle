@@ -1,0 +1,7 @@
+description = 'earthflax game client: gameplay, building, multiplayer sessions'
+
+dependencies {
+	implementation project(':engine')
+	implementation project(':networking')
+	testImplementation project(':server')
+}

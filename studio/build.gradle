@@ -1,0 +1,6 @@
+description = 'earthflax Studio: retro visual world editor for .efx projects'
+
+dependencies {
+	implementation project(':common')
+	implementation project(':engine')
+}

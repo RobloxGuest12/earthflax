@@ -1,0 +1,9 @@
+rootProject.name = 'earthflax'
+
+include 'common'
+include 'networking'
+include 'server'
+include 'engine'
+include 'game'
+include 'studio'
+include 'cli'

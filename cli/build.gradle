@@ -1,0 +1,28 @@
+plugins {
+	id 'application'
+}
+
+description = 'earthflax CLI home interface - the central retro launcher'
+
+dependencies {
+	// The CLI launches every subsystem as a child process that reuses this
+	// process classpath (see JavaProcess), so installDist must bundle the
+	// classes of each launched entry point, not just the CLI's own code.
+	implementation project(':common')
+	implementation project(':engine')
+	implementation project(':networking')
+	implementation project(':server')
+	implementation project(':game')
+	implementation project(':studio')
+	implementation 'org.jline:jline:3.30.17'
+	implementation 'org.fusesource.jansi:jansi:2.4.3'
+}
+
+application {
+	mainClass = 'com.earthflax.cli.EarthflaxCli'
+	applicationName = 'earthflax'
+}
+
+tasks.named('run') {
+	standardInput = System.in
+}

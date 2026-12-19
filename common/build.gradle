@@ -1,0 +1,5 @@
+description = 'earthflax shared core: paths, identity, settings'
+
+dependencies {
+	api 'com.google.code.gson:gson:2.15.0'
+}

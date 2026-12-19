@@ -1,0 +1,5 @@
+description = 'earthflax networking: DNS/SRV resolution, game client, LAN discovery'
+
+dependencies {
+	implementation project(':common')
+}

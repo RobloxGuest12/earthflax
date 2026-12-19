@@ -1,0 +1,27 @@
+description = 'earthflax 3D engine: LWJGL window, renderer, audio, UI'
+
+def lwjglVersion = '3.4.3'
+def osName = System.getProperty('os.name').toLowerCase()
+def osArch = System.getProperty('os.arch').toLowerCase()
+def lwjglNatives
+if (osName.contains('win')) {
+	lwjglNatives = 'natives-windows'
+} else if (osName.contains('mac')) {
+	lwjglNatives = osArch.contains('aarch64') ? 'natives-macos-arm64' : 'natives-macos'
+} else {
+	lwjglNatives = osArch.contains('aarch64') ? 'natives-linux-arm64' : 'natives-linux'
+}
+
+dependencies {
+	api project(':common')
+	api 'org.joml:joml:1.10.8'
+	api platform("org.lwjgl:lwjgl-bom:$lwjglVersion")
+	api 'org.lwjgl:lwjgl'
+	api 'org.lwjgl:lwjgl-glfw'
+	api 'org.lwjgl:lwjgl-opengl'
+	api 'org.lwjgl:lwjgl-openal'
+	runtimeOnly "org.lwjgl:lwjgl::$lwjglNatives"
+	runtimeOnly "org.lwjgl:lwjgl-glfw::$lwjglNatives"
+	runtimeOnly "org.lwjgl:lwjgl-opengl::$lwjglNatives"
+	runtimeOnly "org.lwjgl:lwjgl-openal::$lwjglNatives"
+}
